@@ -61,14 +61,8 @@ export default function AbuseAnalyzer() {
         body: JSON.stringify({ url }),
       }).catch(() => null);
 
-      if (!response || !response.ok) {
-        response = await fetch("http://localhost:8000/api/analyze-abuse", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ url }),
-        });
+      if (!response) {
+        throw new Error("Unable to connect to analysis service");
       }
 
       if (!response.ok) {
