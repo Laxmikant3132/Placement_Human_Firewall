@@ -6,3 +6,5 @@ pandas
 numpy
 joblib
 requests
+psutil
+python-dotenv
