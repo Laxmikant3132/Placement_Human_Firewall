@@ -1,6 +1,6 @@
 // background.js for URL Analyser Extension
 
-const API_URL = "https://humanfirewall-backend.onrender.com/api/classify-url";
+const API_URL = "https://placement-human-firewall.onrender.com/api/classify-url";
 
 // Keep track of URLs that the user has already allowed
 let allowedUrls = new Set();

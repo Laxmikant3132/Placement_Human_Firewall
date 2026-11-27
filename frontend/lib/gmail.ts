@@ -110,14 +110,14 @@ export async function getGmailInbox(uid: string) {
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 3000);
           
-          const backendUrl = process.env.BACKEND_API_URL || 'http://localhost:8000';
+          const backendUrl = process.env.BACKEND_API_URL || 'https://placement-human-firewall.onrender.com';
           let apiResponse = await fetch(`${backendUrl}/api/classify-email`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ emailBody: body || snippet, sender, subject }),
             signal: controller.signal
           }).catch(async () => {
-            return await fetch('https://humanfirewall-backend.onrender.com/api/classify-email', {
+            return await fetch('https://placement-human-firewall.onrender.com/api/classify-email', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ emailBody: body || snippet, sender, subject }),

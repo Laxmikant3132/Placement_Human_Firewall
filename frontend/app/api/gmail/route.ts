@@ -53,7 +53,7 @@ export async function GET(request: Request) {
  * BACKEND_FORENSICS_URL is configured.
  */
 async function enrichWithForensics(uid: string, emails: any[]) {
-  const backendUrl = process.env.BACKEND_FORENSICS_URL;
+  const backendUrl = process.env.BACKEND_FORENSICS_URL || process.env.BACKEND_API_URL || 'https://placement-human-firewall.onrender.com';
   if (!backendUrl || !Array.isArray(emails) || emails.length === 0) return;
 
   const tasks = emails.slice(0, 20).map(async (email) => {

@@ -1,10 +1,12 @@
-import { oauth2Client } from '@/lib/googleAuth';
+import { getOAuth2Client } from '@/lib/googleAuth';
 import { NextResponse } from 'next/server';
 import { db } from '@/services/firebaseConfig';
 import { doc, updateDoc } from 'firebase/firestore';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
+  const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   const uid = searchParams.get('state'); // UID passed as state
 
@@ -13,7 +15,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const { tokens } = await oauth2Client.getToken(code);
+    const client = getOAuth2Client(origin);
+    const { tokens } = await client.getToken(code);
     
     // Store tokens in Firestore PER USER
     const userRef = doc(db, 'users', uid);
