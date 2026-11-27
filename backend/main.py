@@ -1228,7 +1228,7 @@ async def classify_upi(upi_input: UPIInput):
 import requests
 
 # Can be set via environment variable YOUTUBE_API_KEY
-YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "AIzaSyAshb6wN7ATNx7yx8PVzVtuAI9HiRsdcoA")
 
 def get_youtube_video_id(url: str) -> Optional[str]:
     """Extracts video ID from various YouTube URL formats."""
